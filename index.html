@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abrucita - Inicio</title>
+    <link rel="stylesheet" href="styles.css"> </head>
+<body>
+
+  <nav id="sidebar" class="sidebar">
+    
+        <button class="close-btn" id="close-menu-btn">×</button>
+        
+        <ul class="sidebar-menu">
+            <li><a href="index.html">Inicio</a></li> 
+            <li><a href="fotos.html">Fotos</a></li>
+            <li><a href="lugares.html">Lugares por visitar</a></li>
+        </ul>
+    </nav>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div id="page-content-wrapper" class="page-content-wrapper">
+    <header class="main-header">
+        <div class="menu-container">
+            <button class="menu-button"id="open-menu-btn">☰ Menu</button>
+        </div>
+        
+        <div class="logo-container">
+            <img src="images/Captura de pantalla 2025-10-15 183821.png" alt="Abrucita" class="vvw-logo"> 
+            <h1 class="site-title">Abrucita</h1>
+        </div>
+        
+        <div class="spacer"></div> 
+    </header>
+
+    <main class="content-wrapper">
+        <div class="tartan-pattern left-pattern"></div>
+        
+        <section class="central-content">
+            <div class="envelope-container">
+                <div id="envelope" class="envelope">
+                    </div>
+                
+                <div id="revealed-content" class="revealed-content hidden">
+                    <h2>679 Dias con Abrucita</h2>
+                    <p>¡¡Feliz cumpleaños mi amor!!, sos la persona que mas quiero en el mundo, cuando nos vemos, nos abrazamos o nos besamos me late el corazón como el primer día, tenes un encanto natural que me vuelve loco, cada vez que te miro te deseo mas que la vez anterior. Jamás sentí lo que siento por vos. Cuando no estamos juntos no paro de pensarte, se me ocurren citas que tener con vos, planes que podemos hacer, y regalos que hacerte. Aunque a veces tengamos discusiones y diferencias, sabe que siempre voy a estar dispuesto a solventarlos, te lo repito sos la persona que mas amo en el mundo y quiero estar siempre con vos. Te amo muchísimo, pásalo hermoso (como vos).</p>
+                </div>
+            </div>
+            
+            <p class="instruction">Hace click en el sobre para abrirlo mi amor.</p>
+        </section>
+
+        <div class="tartan-pattern right-pattern"></div>
+    </main>
+
+    
+
+    <script>
+        // --- Funcionalidad del Sobrecito (Envelope) ---
+        const envelope = document.getElementById('envelope');
+        if (envelope) {
+            envelope.addEventListener('click', function() {
+                this.classList.add('open'); 
+                
+                setTimeout(() => {
+                    document.getElementById('revealed-content').classList.remove('hidden');
+                }, 500); 
+            });
+        }
+
+
+        // --- Funcionalidad del Menú Lateral (Sidebar) ---
+        const sidebar = document.getElementById('sidebar');
+        const openBtn = document.getElementById('open-menu-btn');
+        const closeBtn = document.getElementById('close-menu-btn');
+        const overlay = document.getElementById('overlay');
+        const pageWrapper = document.getElementById('page-content-wrapper');
+
+        // Solo intenta agregar listeners si todos los elementos existen
+        if (sidebar && openBtn && overlay && pageWrapper) {
+
+            function openMenu() {
+                sidebar.classList.add('open');
+                overlay.classList.add('visible');
+                pageWrapper.classList.add('pushed'); // Mueve el contenido
+            }
+
+            function closeMenu() {
+                sidebar.classList.remove('open');
+                overlay.classList.remove('visible');
+                pageWrapper.classList.remove('pushed'); // Devuelve el contenido
+            }
+
+            // Asignar eventos
+            openBtn.addEventListener('click', openMenu);
+            closeBtn.addEventListener('click', closeMenu);
+            overlay.addEventListener('click', closeMenu); // Cerrar al hacer clic en la capa oscura
+        }
+    </script>
+</body>
+</html>

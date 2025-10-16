@@ -1,0 +1,369 @@
+
+:root {
+  
+    --main-bg-color: white;
+    --logo-font-family: 'Times New Roman', serif; 
+    --envelope-color: #6dae90;
+    --sidebar-width: 250px; 
+    
+    
+    --tartan-image: url('images/fondo.jpg'); 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--main-bg-color);
+    min-height: 100vh;
+    overflow-x: hidden; 
+}
+
+
+.page-content-wrapper {
+   
+    transition: transform 0.3s ease; 
+}
+
+
+.page-content-wrapper.pushed {
+    transform: translateX(var(--sidebar-width));
+}
+
+
+
+.sidebar {
+    height: 100%;
+    width: var(--sidebar-width); 
+    position: fixed; 
+    z-index: 20;
+    top: 0;
+    left: 0;
+    background-color: #333; 
+    padding-top: 60px;
+    
+    
+    transform: translateX(calc(var(--sidebar-width) * -1)); 
+    
+    transition: transform 0.3s ease; 
+    box-shadow: 2px 0 5px rgba(0,0,0,0.5);
+}
+
+.sidebar.open {
+    transform: translateX(0); 
+}
+
+.sidebar-menu {
+    list-style-type: none;
+    padding: 20px;
+}
+
+.sidebar-menu li a {
+    padding: 15px 10px;
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: block;
+    transition: 0.3s;
+}
+
+.sidebar-menu li a:hover {
+    background-color: #555;
+}
+
+.close-btn {
+    position: absolute;
+    top: 0;
+    right: 15px;
+    font-size: 30px;
+    margin-left: 50px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+
+.overlay {
+    position: fixed;
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 15;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.overlay.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}
+
+.menu-button {
+    font-size: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.logo-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.orbe-logo {
+    width: 35px; 
+    height: auto;
+    margin-bottom: 5px;
+}
+
+.site-title {
+    font-family: var(--logo-font-family);
+    font-size: 36px;
+    font-style: italic; 
+    font-weight: 400;
+}
+
+.spacer {
+    width: 60px; 
+}
+
+
+
+.content-wrapper {
+    
+    display: flex;
+    min-height: calc(100vh - 76px); 
+    width: 100%;
+}
+
+.tartan-pattern {
+    width: 25%;
+    background-image: var(--tartan-image);
+    background-repeat: repeat; 
+    background-size: auto;
+    background-position: center;
+}
+
+
+.central-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    padding: 40px;
+}
+
+.envelope-container {
+    position: relative;
+    width: 300px; 
+    height: 200px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.envelope {
+    width: 100%;
+    height: 100%;
+    background-color: var(--envelope-color); /* Usamos el color base para el cuerpo */
+    position: absolute;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+    overflow: hidden; 
+    transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Solapa superior (Triángulo que cierra el sobre) */
+.envelope::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    /* Técnica de triángulo con bordes */
+    border-style: solid;
+    /* La altura del triángulo será 50px */
+    border-width: 100px 150px 0 150px; 
+    
+    /* Usamos un color ligeramente más oscuro para la solapa, y hacemos transparentes los bordes laterales y el inferior. */
+    border-color: #5d9e79 transparent transparent transparent; 
+    
+    transform-origin:top ;
+    transition: transform 0.5s ease-in-out;
+    z-index: 10;
+    
+    /* Corregimos la posición para que cubra la parte superior del cuerpo */
+    transform: translateY(0); 
+}
+
+/* Cuerpo del sobre (parte inferior) */
+.envelope::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    /* La altura del cuerpo es el 75% del contenedor */
+    height: 55%; 
+    background-color: var(--envelope-color);
+    z-index: 5;
+    
+    /* Creamos los triángulos laterales para simular el pliegue */
+    box-shadow: 
+        inset 1px 0 0 rgba(0, 0, 0, 0.1), /* Borde lateral izquierdo */
+        inset -1px 0 0 rgba(0, 0, 0, 0.1); /* Borde lateral derecho */
+}
+
+/* Estado ABIERTO */
+.envelope.open {
+    /* Mantenemos tu transformación para la desaparición/apertura */
+    transform: scale(0.5) translateY(-50px);
+    opacity: 0; 
+}
+
+.envelope.open::after {
+    /* La solapa se levanta y se voltea 180 grados */
+    transform: rotateX(180deg) translateY(0px); 
+    /* Opcional: Cambia el color del interior de la solapa si quieres que sea diferente */
+    border-color: #9cceb7 transparent transparent transparent;
+}
+
+.revealed-content {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border: 1px solid #ccc;
+    text-align: center;
+    max-width: 90%;
+    position: absolute;
+    z-index: 10;
+    opacity: 1; 
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none; 
+}
+
+.instruction {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+
+
+/* Estilos para el encabezado de la galería */
+.photos-gallery h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 2em;
+    font-weight: 600;
+}
+
+/* Contenedor principal de la cuadrícula */
+.gallery-grid {
+    display: grid;
+    /* Por defecto, 2 columnas en pantallas medianas */
+    grid-template-columns: 1fr 1fr;
+    gap: 0px; /* Espacio entre las imágenes */
+    max-width: 900px; /* Limita el ancho de la galería */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Contenedor de cada imagen */
+.gallery-item {
+    overflow: hidden; /* Oculta partes de la imagen si se desborda */
+    border-radius: 0px; /* Bordes redondeados */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    transition: transform 0.3s ease;
+    height: 600px; /* Altura fija para hacer el grid uniforme */
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px); /* Pequeño efecto al pasar el mouse */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Estilo para las imágenes dentro de los contenedores */
+.gallery-item img {
+    width: 100%; /* La imagen ocupa todo el ancho del contenedor */
+    height: 100%; /* La imagen ocupa toda la altura del contenedor */
+    object-fit: cover; /* Asegura que la imagen cubra el área sin distorsionarse, recortando si es necesario */
+    display: block;
+}
+
+/* Media Query para pantallas pequeñas (móviles) */
+@media (max-width: 600px) {
+    .gallery-grid {
+        /* En pantallas muy pequeñas, muestra solo 1 columna */
+        grid-template-columns: 1fr;
+    }
+    
+    .central-content {
+        padding: 20px; /* Reduce el padding en móviles */
+    }
+}
+
+.map-page {
+    /* Ajustamos el contenido central para la página del mapa */
+    max-width: 1200px; /* Le damos más espacio horizontal */
+    width: 100%;
+    /* No es necesario justificar y alinear si solo contiene el mapa */
+    justify-content: flex-start; /* Alinea el título en la parte superior */
+    padding-top: 40px; /* Espacio superior */
+}
+
+.map-page h2 {
+    margin-bottom: 20px;
+    font-size: 2em;
+    color: #333;
+}
+
+.map-container {
+    width: 100%;
+    max-width: 1000px; 
+    height: 480px; 
+    border: 5px solid var(--envelope-color); 
+    border-radius: 8px;
+    overflow: hidden; 
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    margin-top: 20px
+}
+
+.map-container iframe {
+   
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+@media (max-width: 768px) {
+    .map-container {
+        height: 400px; 
+    }
+}
